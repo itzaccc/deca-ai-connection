@@ -1,0 +1,193 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>DECA AI | HeartSync</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="background-hearts" aria-hidden="true"></div>
+
+    <main class="container">
+
+        <header class="branding">
+            <p>DECA AI</p>
+            <h1>HeartSync ♡</h1>
+            <p>Beyond the first hello.</p>
+        </header>
+
+        <section id="questionnaire">
+
+            <h2>Let's get to know you.</h2>
+
+            <p>
+                Discover an imaginative profile of
+                someone who could complement your personality.
+            </p>
+
+            <form id="heartsync-form">
+
+                <label for="name">👤 Your name</label>
+                <input type="text" id="name"
+                       placeholder="Enter your name" required>
+
+                <label for="color">🎨 Favorite color</label>
+                <select id="color" required>
+                    <option value="">Select your favorite color</option>
+                    <option>Red</option>
+                    <option>Blue</option>
+                    <option>Pink</option>
+                    <option>Purple</option>
+                    <option>Green</option>
+                    <option>Black</option>
+                    <option>White</option>
+                    <option>Yellow</option>
+                    <option>Orange</option>
+                    <option>Other</option>
+                </select>
+
+                <label for="availability">📅 Availability</label>
+                <select id="availability" required>
+                    <option value="">When are you available?</option>
+                    <option>Weekdays</option>
+                    <option>Weekends</option>
+                    <option>Evenings</option>
+                    <option>Flexible</option>
+                </select>
+
+                <label for="loveLanguage">❤️ Love language</label>
+                <select id="loveLanguage" required>
+                    <option value="">Select your love language</option>
+                    <option>Words of affirmation</option>
+                    <option>Quality time</option>
+                    <option>Receiving gifts</option>
+                    <option>Acts of service</option>
+                    <option>Physical touch</option>
+                </select>
+
+                <label for="crush">🤭 Who is your crush?</label>
+                <input type="text" id="crush"
+                       placeholder="Your little secret (optional)">
+
+                <label for="place">🌍 Favorite place</label>
+                <select id="place" required>
+                    <option value="">Select your favorite place</option>
+                    <option>Beach</option>
+                    <option>Mountains</option>
+                    <option>Cafe</option>
+                    <option>City</option>
+                    <option>Park</option>
+                    <option>Home</option>
+                    <option>Other</option>
+                </select>
+
+                <label for="food">🍔 Favorite fast food</label>
+                <select id="food" required>
+                    <option value="">Select your favorite food</option>
+                    <option>Jollibee</option>
+                    <option>McDonald's</option>
+                    <option>KFC</option>
+                    <option>Chowking</option>
+                    <option>Pizza</option>
+                    <option>Other</option>
+                </select>
+
+                <label for="civilStatus">💍 Civil status</label>
+                <select id="civilStatus">
+                    <option value="">Prefer not to say</option>
+                    <option>Single</option>
+                    <option>Married</option>
+                    <option>Separated</option>
+                    <option>Divorced</option>
+                    <option>Widowed</option>
+                </select>
+
+                <label for="religion">🕊️ Religion</label>
+                <input type="text" id="religion"
+                       placeholder="Optional">
+
+                <label for="zodiac">✨ Zodiac sign</label>
+                <select id="zodiac">
+                    <option value="">Select your zodiac sign</option>
+                    <option>Aries</option>
+                    <option>Taurus</option>
+                    <option>Gemini</option>
+                    <option>Cancer</option>
+                    <option>Leo</option>
+                    <option>Virgo</option>
+                    <option>Libra</option>
+                    <option>Scorpio</option>
+                    <option>Sagittarius</option>
+                    <option>Capricorn</option>
+                    <option>Aquarius</option>
+                    <option>Pisces</option>
+                </select>
+
+                <label for="email">💌 Email address</label>
+                <input type="email" id="email"
+                       placeholder="Optional">
+
+                <p class="privacy-note">
+                    Your name, crush, religion, civil status
+                    and email remain in your browser.
+                    Selected preferences will be sent to AI
+                    to generate your entertainment profile.
+                    No email will be sent.
+                </p>
+
+                <div id="turnstile-container"></div>
+
+                <button type="submit" id="submit-btn" disabled>
+                    Discover My Ideal Partner ♡
+                </button>
+
+            </form>
+
+        </section>
+
+        <section id="loading-screen" hidden>
+            <div class="loading-heart">💗</div>
+            <h2>Finding your connection...</h2>
+            <p>Creating your personalized profile.</p>
+        </section>
+
+        <section id="result-screen" hidden>
+
+            <h2>Your HeartSync Reveal ♡</h2>
+
+            <p id="personal-message"></p>
+
+            <div id="result-content"></div>
+
+            <p id="result-source"></p>
+
+            <p class="disclaimer">
+                For entertainment only.
+                This experience does not predict
+                your actual future partner.
+            </p>
+
+            <button type="button" id="restart-btn">
+                Discover Again
+            </button>
+
+        </section>
+
+        <footer>
+            <p>Powered by DECA AI</p>
+            <p>HeartSync — Beyond the First Hello</p>
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

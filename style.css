@@ -1,0 +1,433 @@
+
+/* =================================
+   DECA AI - HEARTSYNC
+   Website Design System
+================================= */
+
+:root {
+    --background: #100919;
+    --pink: #f472b6;
+    --purple: #a855f7;
+    --cyan: #38bdf8;
+    --text: #fdf2f8;
+    --muted: #c4b5d4;
+    --glass: rgba(255, 255, 255, 0.06);
+    --border: rgba(244, 114, 182, 0.22);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    min-height: 100vh;
+    font-family: -apple-system, BlinkMacSystemFont,
+                 "Segoe UI", sans-serif;
+    color: var(--text);
+    background:
+        radial-gradient(
+            ellipse at 10% 10%,
+            #351344 0%,
+            transparent 45%
+        ),
+        radial-gradient(
+            ellipse at 90% 80%,
+            #42132d 0%,
+            transparent 45%
+        ),
+        var(--background);
+    background-attachment: fixed;
+    overflow-x: hidden;
+}
+
+/* Main container */
+
+.container {
+    position: relative;
+    z-index: 1;
+    width: min(100% - 32px, 680px);
+    margin: 50px auto;
+}
+
+/* DECA AI branding */
+
+.branding {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.branding p:first-child {
+    color: var(--cyan);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 7px;
+    margin-bottom: 18px;
+}
+
+.branding h1 {
+    font-size: clamp(42px, 8vw, 72px);
+    letter-spacing: -3px;
+    background: linear-gradient(
+        135deg,
+        #ffffff,
+        #f9a8d4,
+        #c084fc
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(
+        0 0 20px rgba(244, 114, 182, 0.3)
+    );
+}
+
+.branding p:last-child {
+    color: var(--muted);
+    font-size: 16px;
+    letter-spacing: 2px;
+    margin-top: 10px;
+}
+
+/* Glass questionnaire card */
+
+#questionnaire,
+#loading-screen,
+#result-screen {
+    background: var(--glass);
+    border: 1px solid var(--border);
+    border-radius: 28px;
+    padding: 35px;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow:
+        0 20px 70px rgba(0, 0, 0, 0.3),
+        0 0 40px rgba(168, 85, 247, 0.06);
+    animation: fadeIn 0.7s ease;
+}
+
+h2 {
+    font-size: 26px;
+    color: #fbcfe8;
+    margin-bottom: 12px;
+}
+
+section > p {
+    color: var(--muted);
+    line-height: 1.7;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+/* Form fields */
+
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #fbcfe8;
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+input,
+select {
+    width: 100%;
+    min-height: 52px;
+    padding: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    border-radius: 13px;
+    background: rgba(10, 5, 20, 0.45);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 16px;
+    outline: none;
+    transition: 0.25s ease;
+}
+
+input::placeholder {
+    color: #a99ab8;
+}
+
+select {
+    color-scheme: dark;
+    cursor: pointer;
+}
+
+select option {
+    background: #21142e;
+    color: white;
+}
+
+input:hover,
+select:hover {
+    border-color: rgba(244, 114, 182, 0.5);
+}
+
+input:focus,
+select:focus {
+    border-color: var(--pink);
+    box-shadow:
+        0 0 0 3px rgba(244, 114, 182, 0.12),
+        0 0 20px rgba(244, 114, 182, 0.08);
+}
+
+/* Privacy notice */
+
+.privacy-note,
+.disclaimer {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+    margin-top: 25px;
+    padding: 15px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.035);
+}
+
+/* Turnstile verification */
+
+#turnstile-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 25px;
+    max-width: 100%;
+}
+
+/* Buttons */
+
+button {
+    width: 100%;
+    min-height: 56px;
+    padding: 16px;
+    margin-top: 25px;
+    border: none;
+    border-radius: 15px;
+    background: linear-gradient(
+        135deg,
+        #db2777,
+        #9333ea
+    );
+    color: white;
+    font-size: 16px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    transition: 0.3s ease;
+    box-shadow: 0 8px 25px rgba(219, 39, 119, 0.25);
+}
+
+button:hover:not(:disabled) {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 35px rgba(219, 39, 119, 0.4);
+}
+
+button:active:not(:disabled) {
+    transform: scale(0.98);
+}
+
+button:focus-visible {
+    outline: 3px solid var(--pink);
+    outline-offset: 4px;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Floating background hearts */
+
+.background-hearts {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.background-hearts::before,
+.background-hearts::after {
+    content: "♡";
+    position: absolute;
+    font-size: 200px;
+    color: rgba(244, 114, 182, 0.07);
+    animation: floatHeart 8s ease-in-out infinite;
+}
+
+.background-hearts::before {
+    top: 10%;
+    left: 4%;
+}
+
+.background-hearts::after {
+    bottom: 8%;
+    right: 4%;
+    animation-delay: 3s;
+}
+
+/* Loading screen */
+
+#loading-screen {
+    text-align: center;
+    padding: 70px 25px;
+}
+
+.loading-heart {
+    font-size: 80px;
+    margin-bottom: 30px;
+    animation: heartbeat 1.2s infinite;
+}
+
+/* Compatibility result screen */
+
+#result-screen {
+    text-align: center;
+}
+
+#personal-message {
+    color: #f9a8d4;
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+#result-content {
+    display: grid;
+    gap: 16px;
+    margin-top: 25px;
+    text-align: left;
+}
+
+.result-card {
+    padding: 22px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.045);
+    animation: revealCard 0.7s ease both;
+}
+
+.result-card h3 {
+    color: #f9a8d4;
+    font-size: 17px;
+    margin-bottom: 10px;
+}
+
+.result-card p {
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+#result-source {
+    margin-top: 20px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* Footer */
+
+footer {
+    text-align: center;
+    margin-top: 35px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 2;
+}
+
+footer p:first-child {
+    color: var(--cyan);
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+/* Animations */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes floatHeart {
+    0%, 100% {
+        transform: translateY(0) rotate(-10deg);
+    }
+    50% {
+        transform: translateY(-35px) rotate(10deg);
+    }
+}
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+    25% {
+        transform: scale(1.15);
+    }
+    40% {
+        transform: scale(1);
+    }
+    60% {
+        transform: scale(1.12);
+    }
+}
+
+@keyframes revealCard {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Mobile responsive design */
+
+@media (max-width: 600px) {
+    .container {
+        margin: 30px auto;
+    }
+
+    #questionnaire,
+    #loading-screen,
+    #result-screen {
+        padding: 22px;
+        border-radius: 22px;
+    }
+
+    .branding h1 {
+        font-size: 48px;
+    }
+
+    h2 {
+        font-size: 22px;
+    }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
