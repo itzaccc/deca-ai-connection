@@ -1,193 +1,1222 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
 
-    <title>DECA AI | HeartSync</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <link rel="stylesheet" href="style.css">
+<title>Secret | Connection</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+html {
+    background: #000000;
+    color-scheme: dark;
+}
+
+body {
+    margin: 0;
+    background: #000000;
+    color: #ffffff;
+    font-family: Arial, sans-serif;
+    line-height: 1.5;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 740px;
+    margin: auto;
+    padding: 45px 20px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.brand {
+    color: #39c5f4;
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: 7px;
+}
+
+h1 {
+    font-size: clamp(45px, 9vw, 76px);
+    color: #f6a9d2;
+    letter-spacing: -3px;
+    line-height: 1.1;
+    margin: 15px 0;
+}
+
+.tagline {
+    color: #cccccc;
+    font-size: 17px;
+    margin: 15px 0;
+}
+
+.card {
+    background: #101010;
+    border: 1px solid #363036;
+    border-radius: 25px;
+    padding: 35px;
+}
+
+h2 {
+    color: #ffcde5;
+    margin: 0 0 8px;
+    font-size: 26px;
+}
+
+.description {
+    color: #bfbfbf;
+    margin-bottom: 30px;
+}
+
+.form-group {
+    margin-bottom: 22px;
+}
+
+label {
+    display: block;
+    color: #f5d2e4;
+    margin-bottom: 10px;
+    font-weight: bold;
+    font-size: 15px;
+}
+
+input,
+select {
+    width: 100%;
+    background: #080808;
+    border: 1px solid #414141;
+    border-radius: 12px;
+    padding: 15px;
+    color: #ffffff;
+    font: inherit;
+}
+
+input::placeholder {
+    color: #999999;
+}
+
+input:focus,
+select:focus {
+    border-color: #f5a9d1;
+    outline: 2px solid #f5a9d1;
+    outline-offset: 2px;
+}
+
+.privacy-note {
+    background: #1a1a1a;
+    padding: 15px;
+    border-radius: 12px;
+    color: #bfbfbf;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+button {
+    width: 100%;
+    padding: 17px;
+    border: none;
+    border-radius: 12px;
+    background: #f5a9d1;
+    color: #160a12;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #ffd1e8;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid #39c5f4;
+    outline-offset: 4px;
+}
+
+#result-source {
+    color: #bfbfbf;
+    font-size: 13px;
+    margin: 0 0 22px;
+}
+
+.result-box {
+    background: #191919;
+    padding: 18px;
+    border: 1px solid #303030;
+    border-radius: 12px;
+    margin: 15px 0;
+    overflow-wrap: anywhere;
+}
+
+.result-box h3 {
+    color: #ffcde5;
+    margin: 0 0 8px;
+    font-size: 19px;
+}
+
+.result-box p {
+    color: #dddddd;
+    margin: 0 0 12px;
+    white-space: pre-wrap;
+}
+
+.reference {
+    display: inline-block;
+    font-size: 13px;
+    color: #73d9ff;
+    text-underline-offset: 3px;
+    margin-top: 5px;
+}
+
+.reference + .reference {
+    margin-left: 12px;
+}
+
+.zodiac-label {
+    font-size: 13px;
+    margin: 14px 0 7px;
+    color: #cccccc;
+}
+
+.zodiac-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.zodiac-tile {
+    text-align: center;
+    padding: 14px 8px;
+    border: 1px solid #43313b;
+    border-radius: 10px;
+    background: #201a1e;
+}
+
+.zodiac-symbol {
+    display: block;
+    color: #f5a9d1;
+    font-size: 28px;
+}
+
+footer {
+    margin-top: 35px;
+    text-align: center;
+    color: #bbbbbb;
+    font-size: 14px;
+}
+
+footer strong {
+    color: #39c5f4;
+    letter-spacing: 3px;
+}
+
+@media (max-width: 600px) {
+
+    .container {
+        padding: 30px 15px;
+    }
+
+    .card {
+        padding: 22px;
+    }
+
+    .tagline {
+        font-size: 14px;
+    }
+
+}
+
+</style>
+
 </head>
 
 <body>
 
-    <div class="background-hearts" aria-hidden="true"></div>
+<main class="container">
 
-    <main class="container">
+<header>
 
-        <header class="branding">
-            <p>DECA AI</p>
-            <h1>HeartSync ♡</h1>
-            <p>Beyond the first hello.</p>
-        </header>
+    <p class="brand">DECA AI</p>
 
-        <section id="questionnaire">
+    <h1>Connection</h1>
 
-            <h2>Let's get to know you.</h2>
+    <p class="tagline">
+        You will always have a special place in mah hart.
+    </p>
 
-            <p>
-                Discover an imaginative profile of
-                someone who could complement your personality.
-            </p>
+</header>
 
-            <form id="heartsync-form">
+<section class="card" id="questionnaire">
 
-                <label for="name">👤 Your name</label>
-                <input type="text" id="name"
-                       placeholder="Enter your name" required>
+    <h2>Let's get to know you.</h2>
 
-                <label for="color">🎨 Favorite color</label>
-                <select id="color" required>
-                    <option value="">Select your favorite color</option>
-                    <option>Red</option>
-                    <option>Blue</option>
-                    <option>Pink</option>
-                    <option>Purple</option>
-                    <option>Green</option>
-                    <option>Black</option>
-                    <option>White</option>
-                    <option>Yellow</option>
-                    <option>Orange</option>
-                    <option>Other</option>
-                </select>
+    <p class="description">
+        Explore relationship qualities that could suit your preferences.
+    </p>
 
-                <label for="availability">📅 Availability</label>
-                <select id="availability" required>
-                    <option value="">When are you available?</option>
-                    <option>Weekdays</option>
-                    <option>Weekends</option>
-                    <option>Evenings</option>
-                    <option>Flexible</option>
-                </select>
+    <form id="connection-form">
 
-                <label for="loveLanguage">❤️ Love language</label>
-                <select id="loveLanguage" required>
-                    <option value="">Select your love language</option>
-                    <option>Words of affirmation</option>
-                    <option>Quality time</option>
-                    <option>Receiving gifts</option>
-                    <option>Acts of service</option>
-                    <option>Physical touch</option>
-                </select>
+        <!-- NAME -->
 
-                <label for="crush">🤭 Who is your crush?</label>
-                <input type="text" id="crush"
-                       placeholder="Your little secret (optional)">
+        <div class="form-group">
 
-                <label for="place">🌍 Favorite place</label>
-                <select id="place" required>
-                    <option value="">Select your favorite place</option>
-                    <option>Beach</option>
-                    <option>Mountains</option>
-                    <option>Cafe</option>
-                    <option>City</option>
-                    <option>Park</option>
-                    <option>Home</option>
-                    <option>Other</option>
-                </select>
+            <label for="name">👤 Your name</label>
 
-                <label for="food">🍔 Favorite fast food</label>
-                <select id="food" required>
-                    <option value="">Select your favorite food</option>
-                    <option>Jollibee</option>
-                    <option>McDonald's</option>
-                    <option>KFC</option>
-                    <option>Chowking</option>
-                    <option>Pizza</option>
-                    <option>Other</option>
-                </select>
+            <input
+                type="text"
+                id="name"
+                placeholder="Enter your name"
+                maxlength="80"
+                required
+            >
 
-                <label for="civilStatus">💍 Civil status</label>
-                <select id="civilStatus">
-                    <option value="">Prefer not to say</option>
-                    <option>Single</option>
-                    <option>Married</option>
-                    <option>Separated</option>
-                    <option>Divorced</option>
-                    <option>Widowed</option>
-                </select>
+        </div>
 
-                <label for="religion">🕊️ Religion</label>
-                <input type="text" id="religion"
-                       placeholder="Optional">
+        <!-- FAVORITE COLOR -->
 
-                <label for="zodiac">✨ Zodiac sign</label>
-                <select id="zodiac">
-                    <option value="">Select your zodiac sign</option>
-                    <option>Aries</option>
-                    <option>Taurus</option>
-                    <option>Gemini</option>
-                    <option>Cancer</option>
-                    <option>Leo</option>
-                    <option>Virgo</option>
-                    <option>Libra</option>
-                    <option>Scorpio</option>
-                    <option>Sagittarius</option>
-                    <option>Capricorn</option>
-                    <option>Aquarius</option>
-                    <option>Pisces</option>
-                </select>
+        <div class="form-group">
 
-                <label for="email">💌 Email address</label>
-                <input type="email" id="email"
-                       placeholder="Optional">
+            <label for="color">🎨 Favorite color</label>
 
-                <p class="privacy-note">
-                    Your name, crush, religion, civil status
-                    and email remain in your browser.
-                    Selected preferences will be sent to AI
-                    to generate your entertainment profile.
-                    No email will be sent.
-                </p>
+            <select id="color" required>
 
-                <div id="turnstile-container"></div>
+                <option value="">Select your favorite color</option>
+                <option>Red</option>
+                <option>Blue</option>
+                <option>Pink</option>
+                <option>Purple</option>
+                <option>Green</option>
+                <option>Black</option>
+                <option>White</option>
+                <option>Yellow</option>
+                <option>Orange</option>
+                <option>Other</option>
 
-                <button type="submit" id="submit-btn" disabled>
-                    Discover My Ideal Partner ♡
-                </button>
+            </select>
 
-            </form>
+        </div>
 
-        </section>
+        <!-- AVAILABILITY -->
 
-        <section id="loading-screen" hidden>
-            <div class="loading-heart">💗</div>
-            <h2>Finding your connection...</h2>
-            <p>Creating your personalized profile.</p>
-        </section>
+        <div class="form-group">
 
-        <section id="result-screen" hidden>
+            <label for="availability">📅 Availability</label>
 
-            <h2>Your HeartSync Reveal ♡</h2>
+            <select id="availability" required>
 
-            <p id="personal-message"></p>
+                <option value="">When are you available?</option>
+                <option>Araw araw</option>
+                <option>Sabado para sayo</option>
+                <option>Weekdays</option>
+                <option>Weekends</option>
+                <option>Evenings</option>
+                <option>Flexible</option>
 
-            <div id="result-content"></div>
+            </select>
 
-            <p id="result-source"></p>
+        </div>
 
-            <p class="disclaimer">
-                For entertainment only.
-                This experience does not predict
-                your actual future partner.
-            </p>
+        <!-- LOVE LANGUAGE -->
 
-            <button type="button" id="restart-btn">
-                Discover Again
-            </button>
+        <div class="form-group">
 
-        </section>
+            <label for="loveLanguage">Love language</label>
 
-        <footer>
-            <p>Powered by DECA AI</p>
-            <p>HeartSync — Beyond the First Hello</p>
-        </footer>
+            <select id="loveLanguage" required>
 
-    </main>
+                <option value="">Select your love language</option>
+                <option>Matatamis na salita</option>
+                <option>I love you 3000???</option>
+                <option>yung malapit?</option>
+                <option>Quality Time</option>
+                <option>Acts of Service</option>
+                <option>Receiving Gifts</option>
+                <option>Physical Touch</option>
+                <option>Other</option>
 
-    <script src="script.js"></script>
+            </select>
+
+        </div>
+
+        <div class="form-group" id="custom-love-field" hidden>
+
+            <label for="customLove">
+                Your own love language
+            </label>
+
+            <input
+                type="text"
+                id="customLove"
+                placeholder="Type your own love language"
+                maxlength="150"
+            >
+
+        </div>
+
+        <!-- CRUSH -->
+
+        <div class="form-group">
+
+            <label for="crush">
+                🤭 crush?
+            </label>
+
+            <input
+                type="text"
+                id="crush"
+                placeholder="Your little secret (optional)"
+                maxlength="100"
+                autocomplete="off"
+            >
+
+        </div>
+
+        <!-- FAVORITE PLACE -->
+
+        <div class="form-group">
+
+            <label for="place">🌎 Favorite place</label>
+
+            <input
+                type="text"
+                id="place"
+                placeholder="Type your favorite place"
+                maxlength="150"
+                required
+            >
+
+        </div>
+
+        <!-- FAVORITE FAST FOOD -->
+
+        <div class="form-group">
+
+            <label for="food">🍔 Favorite fast food</label>
+
+            <input
+                type="text"
+                id="food"
+                placeholder="Type your favorite fast food"
+                maxlength="150"
+                required
+            >
+
+        </div>
+
+        <!-- CIVIL STATUS -->
+
+        <div class="form-group">
+
+            <label for="civilStatus">💍 Civil status</label>
+
+            <select id="civilStatus">
+
+                <option value="">Optional</option>
+                <option>Single</option>
+                <option>Me time</option>
+                <option>Moving on</option>
+                <option>Biyuda</option>
+                <option>Divorced but ready to get married today</option>
+                <option>Separated</option>
+                
+                
+
+            </select>
+
+        </div>
+
+        <!-- RELIGION -->
+
+        <div class="form-group">
+
+            <label for="religion">Religion</label>
+
+            <input
+                type="text"
+                id="religion"
+                placeholder="Type your religion (optional)"
+                maxlength="100"
+            >
+
+        </div>
+
+        <!-- ZODIAC SIGN -->
+
+        <div class="form-group">
+
+            <label for="zodiac">✨ Zodiac sign</label>
+
+            <select id="zodiac">
+
+                <option value="">
+                    Select your zodiac sign (optional)
+                </option>
+
+                <option>Aries</option>
+                <option>Taurus</option>
+                <option>Gemini</option>
+                <option>Cancer</option>
+                <option>Leo</option>
+                <option>Virgo</option>
+                <option>Libra</option>
+                <option>Scorpio</option>
+                <option>Sagittarius</option>
+                <option>Capricorn</option>
+                <option>Aquarius</option>
+                <option>Pisces</option>
+
+            </select>
+
+        </div>
+
+        <!-- AGE -->
+
+        <div class="form-group">
+
+            <label for="age">🎂 Age</label>
+
+            <input
+                type="number"
+                id="age"
+                min="1"
+                max="120"
+                step="1"
+                inputmode="numeric"
+                placeholder="Enter your age (optional)"
+            >
+
+        </div>
+
+        <!-- BIRTHPLACE -->
+
+        <div class="form-group">
+
+            <label for="birthplace">🌍 Birthplace</label>
+
+            <input
+                type="text"
+                id="birthplace"
+                maxlength="120"
+                placeholder="Enter city and country (optional)"
+                autocomplete="off"
+            >
+
+        </div>
+
+        <!-- EMAIL -->
+
+        <div class="form-group">
+
+            <label for="email">💌 Email address</label>
+
+            <input
+                type="email"
+                id="email"
+                placeholder="Optional"
+                maxlength="150"
+            >
+
+        </div>
+
+        <p class="privacy-note">
+
+            Answers stay in your browser; this page does not
+            submit or save them. No email is sent.
+            Reference links lead to external websites.
+
+        </p>
+
+        <button type="submit" id="submit-btn">
+
+            Discover My Ideal Partner
+
+        </button>
+
+    </form>
+
+</section>
+
+
+<!-- RESULT SCREEN -->
+
+<section class="card" id="result-screen" hidden>
+
+    <h2 id="personal-message" tabindex="-1">
+        Your Connection
+    </h2>
+
+    <p id="result-source">
+
+        Research-informed partner suggestions based on
+        your selected preferences.
+
+    </p>
+
+    <div id="result-content"></div>
+
+    <button type="button" id="restart-btn">
+
+        Start Again
+
+    </button>
+
+</section>
+
+
+<footer>
+
+    <strong>Powered by me sino pa ba</strong>
+
+    <p>My Heart</p>
+
+</footer>
+
+</main>
+
+
+<script>
+
+"use strict";
+
+// ==========================================
+// CONNECTION CONFIGURATION
+// ==========================================
+
+// Results are generated in the browser using
+// curated, source-linked relationship guidance.
+//
+// This version does not use Gemini API credits,
+// Cloudflare Worker requests, or paid services.
+
+const $ = id => document.getElementById(id);
+
+const value = id => $(id).value.trim();
+
+const form = $("connection-form");
+
+
+// ==========================================
+// VERIFIED REFERENCE SOURCES
+// ==========================================
+
+const references = {
+
+    personality: {
+
+        title: "Relationship quality study — PubMed",
+
+        url: "https://pubmed.ncbi.nlm.nih.gov/32719123/"
+
+    },
+
+    attitude: {
+
+        title: "Healthy Relationships — UC Davis",
+
+        url: "https://care.ucdavis.edu/healthy-relationships"
+
+    },
+
+    integrity: {
+
+        title: "Honesty and responsibility — Wichita State University",
+
+        url: "https://www.wichita.edu/services/prevention/dvsas/healthyrelationships.php"
+
+    },
+
+    communication: {
+
+        title: "Communication in relationships — Planned Parenthood",
+
+        url: "https://www.plannedparenthood.org/learn/relationships/healthy-relationships"
+
+    },
+
+    zodiac: {
+
+        title: "Scientific study of zodiac compatibility — Genus",
+
+        url: "https://link.springer.com/article/10.1186/s41118-020-00103-5"
+
+    },
+
+    tradition: {
+
+        title: "Traditional astrology: signs and elements",
+
+        url: "https://astrostyle.com/wp-content/uploads/2016/08/astrotwins_compatibility_secrets.pdf#page=19"
+
+    }
+
+};
+
+
+// ==========================================
+// ZODIAC SYMBOLS
+// ==========================================
+
+const signs = {
+
+    Aries: "♈",
+
+    Taurus: "♉",
+
+    Gemini: "♊",
+
+    Cancer: "♋",
+
+    Leo: "♌",
+
+    Virgo: "♍",
+
+    Libra: "♎",
+
+    Scorpio: "♏",
+
+    Sagittarius: "♐",
+
+    Capricorn: "♑",
+
+    Aquarius: "♒",
+
+    Pisces: "♓"
+
+};
+
+
+// ==========================================
+// TRADITIONAL ZODIAC ELEMENTS
+// ==========================================
+
+const elements = [
+
+    {
+
+        name: "Fire",
+
+        members: [
+
+            "Aries",
+            "Leo",
+            "Sagittarius"
+
+        ]
+
+    },
+
+    {
+
+        name: "Earth",
+
+        members: [
+
+            "Taurus",
+            "Virgo",
+            "Capricorn"
+
+        ]
+
+    },
+
+    {
+
+        name: "Air",
+
+        members: [
+
+            "Gemini",
+            "Libra",
+            "Aquarius"
+
+        ]
+
+    },
+
+    {
+
+        name: "Water",
+
+        members: [
+
+            "Cancer",
+            "Scorpio",
+            "Pisces"
+
+        ]
+
+    }
+
+];
+
+
+// ==========================================
+// CUSTOM LOVE LANGUAGE
+// ==========================================
+
+$("loveLanguage").addEventListener("change", () => {
+
+    const custom = value("loveLanguage") === "Other";
+
+    $("custom-love-field").hidden = !custom;
+
+    $("customLove").required = custom;
+
+    if (!custom) {
+
+        $("customLove").value = "";
+
+    }
+
+});
+
+
+// ==========================================
+// CREATE CLICKABLE REFERENCE
+// ==========================================
+
+function makeLink(ref, label = "View Reference") {
+
+    const link = document.createElement("a");
+
+    link.className = "reference";
+
+    link.href = ref.url;
+
+    link.target = "_blank";
+
+    link.rel = "noopener noreferrer";
+
+    link.textContent = label;
+
+    link.title = ref.title;
+
+    return link;
+
+}
+
+
+// ==========================================
+// CREATE RESULT CARD
+// ==========================================
+
+function createCard(title, content, source) {
+
+    const box = document.createElement("article");
+
+    box.className = "result-box";
+
+    const heading = document.createElement("h3");
+
+    heading.textContent = title;
+
+    const paragraph = document.createElement("p");
+
+    paragraph.textContent = content;
+
+    box.append(heading, paragraph);
+
+    if (source) {
+
+        box.appendChild(makeLink(source));
+
+    }
+
+    return box;
+
+}
+
+
+// ==========================================
+// PERSONALITY SUGGESTIONS
+// ==========================================
+
+const personalityFit = {
+
+    "Words of Affirmation":
+
+        "Someone appreciative and comfortable expressing encouragement may suit your preference for verbal reassurance.",
+
+    "Quality Time":
+
+        "Someone attentive and willing to prioritize shared moments may suit your preference for quality time.",
+
+    "Acts of Service":
+
+        "Someone considerate who notices practical needs and follows through may suit your preference for helpful actions.",
+
+    "Receiving Gifts":
+
+        "Someone observant who enjoys meaningful gestures may suit your preference for thoughtful gifts, regardless of cost.",
+
+    "Physical Touch":
+
+        "Someone who enjoys affection while respecting consent and personal boundaries may suit your stated preference.",
+
+    "Other":
+
+        "Look for someone who is curious about your individual preferences and makes an effort to understand them."
+
+};
+
+
+// ==========================================
+// COMMUNICATION SUGGESTIONS
+// ==========================================
+
+const communicationFit = {
+
+    "Words of Affirmation":
+
+        "Discuss your preference for spoken reassurance and ask how the other person likes to receive appreciation.",
+
+    "Quality Time":
+
+        "Set aside uninterrupted time to check in with each other and discuss needs openly.",
+
+    "Acts of Service":
+
+        "Ask directly what help each person needs; do not expect either person to guess.",
+
+    "Receiving Gifts":
+
+        "Explain which gestures feel meaningful to you and discuss expectations without financial pressure.",
+
+    "Physical Touch":
+
+        "Talk about the kinds of affection both people want and respect each other's comfort and consent.",
+
+    "Other":
+
+        "Explain your own preference in your own words, and invite the other person to share theirs."
+
+};
+
+
+// ==========================================
+// AVAILABILITY
+// ==========================================
+
+const availabilityFit = {
+
+    Weekdays:
+
+        "Look for someone whose schedule leaves room for weekday plans.",
+
+    Weekends:
+
+        "Look for someone who can protect time for shared weekend activities.",
+
+    Evenings:
+
+        "Discuss evening schedules and how to balance time together with rest and other commitments.",
+
+    Flexible:
+
+        "Choose someone who can coordinate plans and communicate when schedules change."
+
+};
+
+
+// ==========================================
+// GENERATE RESEARCH-INFORMED PROFILE
+// ==========================================
+
+function buildProfile(answers) {
+
+    return {
+
+        personality:
+
+            (personalityFit[answers.love] ||
+            personalityFit.Other) +
+
+            " Notice whether appreciation and commitment are consistently present in real interactions.",
+
+
+        attitude:
+
+            (availabilityFit[answers.availability] ||
+            availabilityFit.Flexible) +
+
+            " Look for someone who respects your independence, listens to your perspective and approaches differences with patience.",
+
+
+        integrity:
+
+            "Look for honesty, accountability and consistency between promises and actions. Notice whether the person admits mistakes, respects agreements and treats others with respect. These qualities must be observed over time; the questionnaire cannot establish anyone's integrity.",
+
+
+        communication:
+
+            (communicationFit[answers.love] ||
+            communicationFit.Other) +
+
+            " A healthy match should listen willingly, communicate opinions respectfully and work through disagreements without pressure or blame."
+
+    };
+
+}
+
+
+// ==========================================
+// ZODIAC REFLECTION
+// ==========================================
+
+function buildZodiacCard(sign) {
+
+    const group = elements.find(
+
+        item => item.members.includes(sign)
+
+    );
+
+    const box = createCard(
+
+        "Zodiac Reflection",
+
+        sign && group
+
+        ? "You selected " + sign +
+          ", traditionally associated with the " +
+          group.name.toLowerCase() + " element."
+
+        : "No zodiac sign was selected. You do not need a zodiac match to consider relationship compatibility."
+
+    );
+
+    if (group) {
+
+        const label = document.createElement("div");
+
+        label.className = "zodiac-label";
+
+        label.textContent =
+            "Traditional same-element matches";
+
+        const grid = document.createElement("div");
+
+        grid.className = "zodiac-grid";
+
+        group.members
+
+            .filter(member => member !== sign)
+
+            .forEach(member => {
+
+                const tile = document.createElement("div");
+
+                tile.className = "zodiac-tile";
+
+                const symbol = document.createElement("span");
+
+                symbol.className = "zodiac-symbol";
+
+                symbol.textContent = signs[member];
+
+                const name = document.createElement("strong");
+
+                name.textContent = member;
+
+                tile.append(symbol, name);
+
+                grid.appendChild(tile);
+
+            });
+
+        box.append(label, grid);
+
+    }
+
+    const evidence = document.createElement("p");
+
+    evidence.textContent =
+
+        "A Swedish longitudinal study found no consistent evidence that astrologically favored sign combinations were more common among married couples or had a lower divorce risk. No specific zodiac sign is a scientifically established match.";
+
+    box.appendChild(evidence);
+
+    box.appendChild(
+
+        makeLink(references.zodiac)
+
+    );
+
+    if (group) {
+
+        box.appendChild(
+
+            makeLink(
+                references.tradition,
+                "Astrology Tradition"
+            )
+
+        );
+
+    }
+
+    return box;
+
+}
+
+
+// ==========================================
+// SUBMIT FORM
+// ==========================================
+
+form.addEventListener("submit", event => {
+
+    event.preventDefault();
+
+    if (!form.reportValidity()) {
+
+        return;
+
+    }
+
+    const required = [
+
+        "name",
+        "place",
+        "food"
+
+    ];
+
+    if (value("loveLanguage") === "Other") {
+
+        required.push("customLove");
+
+    }
+
+    for (const id of required) {
+
+        if (!value(id)) {
+
+            $(id).setCustomValidity(
+                "Please enter an answer."
+            );
+
+            $(id).reportValidity();
+
+            $(id).setCustomValidity("");
+
+            return;
+
+        }
+
+    }
+
+    const answers = {
+
+        name: value("name"),
+
+        love: value("loveLanguage"),
+
+        availability: value("availability"),
+
+        zodiac: value("zodiac")
+
+    };
+
+    // Age, birthplace, color, food, place, religion,
+    // civil status, email and crush are not used
+    // to make unsupported personality predictions.
+
+    const profile = buildProfile(answers);
+
+    $("personal-message").textContent =
+
+        answers.name + ", here's your Connection.";
+
+    const results = $("result-content");
+
+    results.replaceChildren(
+
+        createCard(
+            "Personality",
+            profile.personality,
+            references.personality
+        ),
+
+        createCard(
+            "Attitude",
+            profile.attitude,
+            references.attitude
+        ),
+
+        createCard(
+            "Integrity",
+            profile.integrity,
+            references.integrity
+        ),
+
+        createCard(
+            "Communication Style",
+            profile.communication,
+            references.communication
+        ),
+
+        buildZodiacCard(answers.zodiac)
+
+    );
+
+    $("questionnaire").hidden = true;
+
+    $("result-screen").hidden = false;
+
+    $("personal-message").focus();
+
+    window.scrollTo(0, 0);
+
+});
+
+
+// ==========================================
+// RESTART FORM
+// ==========================================
+
+$("restart-btn").addEventListener("click", () => {
+
+    form.reset();
+
+    $("custom-love-field").hidden = true;
+
+    $("customLove").required = false;
+
+    $("result-content").replaceChildren();
+
+    $("personal-message").textContent =
+        "Your Connection";
+
+    $("result-screen").hidden = true;
+
+    $("questionnaire").hidden = false;
+
+    $("name").focus();
+
+    window.scrollTo(0, 0);
+
+});
+
+</script>
 
 </body>
+
 </html>
